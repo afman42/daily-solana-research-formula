@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-07",
+  "as_of": "2026-12-07T06:55:00+00:00",
+  "history_days": 30,
+  "source_age_s": {"birdeye": 60, "jupiter": 45, "helius": 90, "solana_rpc": 75, "santiment": 180, "lunarcrush": 150, "drift": 60, "second_venue": 90},
+  "sol_prices": [150, 150.3, 150.6, 150.9, 151.2, 151.5, 151.8, 152.1, 152.4, 152.7, 153, 153.3, 153.6, 153.9, 154.2, 154.5, 154.8, 155.1, 155.4, 155.7, 156, 156.3, 156.6, 157, 157.8],
+  "sol_volume_ratio": 1.8,
+  "stablecoin_depeg_pct": 0.02,
+  "tokens": [
+    {
+      "symbol": "SOL", "mint": "So11111111111111111111111111111111111111112",
+      "price_start": 150, "price_end": 157.8, "reference_price": 157.7,
+      "volume_ratio": 1.8, "volume_usd": 800000000, "liquidity_usd": 50000000,
+      "age_hours": 50000, "buyers": 12000, "top10_pct": 22,
+      "mint_authority": false, "freeze_authority": false, "transferable": true,
+      "chain": {"tx_ratio": 2.1, "new_wallet_ratio": 1.7, "signer_ratio": 1.6, "persistence_windows": 4, "bot_pct": 12},
+      "social": {"z": 2.8, "mentions": 1400, "authors": 800, "bot_pct": 8, "sources": 2},
+      "derivatives": {"funding_pct": 0.045, "oi_usd": 150000000, "oi_change_pct": 15, "basis_pct": 0.12, "venues": 2}
+    },
+    {
+      "symbol": "JUP", "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "price_start": 1, "price_end": 1.09, "reference_price": 1.089,
+      "volume_ratio": 0.8, "volume_usd": 900000, "liquidity_usd": 4000000,
+      "age_hours": 20000, "buyers": 800, "top10_pct": 35,
+      "mint_authority": false, "freeze_authority": false, "transferable": true,
+      "chain": {"tx_ratio": 1.0, "new_wallet_ratio": 1.1, "signer_ratio": 1.0, "persistence_windows": 1, "bot_pct": 15},
+      "social": {"z": 4.2, "mentions": 900, "authors": 120, "bot_pct": 20, "sources": 2},
+      "derivatives": {"funding_pct": 0.01, "oi_usd": 9000000, "oi_change_pct": 2, "basis_pct": 0.1, "venues": 2}
+    },
+    {
+      "symbol": "NEW", "mint": "synthetic-new-mint",
+      "price_start": 0.01, "price_end": 0.014, "reference_price": 0.014,
+      "volume_ratio": 4.0, "volume_usd": 180000, "liquidity_usd": 20000,
+      "age_hours": 12, "buyers": 70, "top10_pct": 75,
+      "mint_authority": true, "freeze_authority": true, "transferable": true,
+      "chain": {"tx_ratio": 4.0, "new_wallet_ratio": 3.0, "signer_ratio": 1.1, "persistence_windows": 1, "bot_pct": 80},
+      "social": {"z": 5.0, "mentions": 300, "authors": 20, "bot_pct": 80, "sources": 1},
+      "derivatives": {"funding_pct": 0, "oi_usd": 0, "oi_change_pct": 0, "basis_pct": 0, "venues": 0}
+    },
+    {
+      "symbol": "CALM", "mint": "synthetic-calm-mint",
+      "price_start": 2, "price_end": 2.01, "reference_price": 2.009,
+      "volume_ratio": 0.7, "volume_usd": 180000, "liquidity_usd": 800000,
+      "age_hours": 800, "buyers": 90, "top10_pct": 30,
+      "mint_authority": false, "freeze_authority": false, "transferable": true,
+      "chain": {"tx_ratio": 1.0, "new_wallet_ratio": 1.0, "signer_ratio": 1.0, "persistence_windows": 0, "bot_pct": 10},
+      "social": {"z": 0.2, "mentions": 50, "authors": 40, "bot_pct": 4, "sources": 2},
+      "derivatives": {"funding_pct": 0, "oi_usd": 0, "oi_change_pct": 0, "basis_pct": 0, "venues": 0}
+    }
+  ],
+  "whale_transfers": [
+    {"id": "fixture-tx-01:0", "mint": "So11111111111111111111111111111111111111112", "usd": 600000, "finalized": true, "internal": false, "exchange_known": true, "exchange_netflow_usd": 450000},
+    {"id": "fixture-tx-02:0", "mint": "So11111111111111111111111111111111111111112", "usd": 600000, "finalized": true, "internal": false, "exchange_known": true, "exchange_netflow_usd": 450000},
+    {"id": "fixture-tx-03:0", "mint": "So11111111111111111111111111111111111111112", "usd": 900000, "finalized": true, "internal": true, "exchange_known": true, "exchange_netflow_usd": 450000},
+    {"id": "fixture-tx-04:0", "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "usd": 300000, "finalized": true, "internal": false, "exchange_known": false, "exchange_netflow_usd": 10000}
+  ],
+  "weekly_outcomes": [
+    {"id": "w01", "complete": true, "direction": "up", "path_pct": [0, 1, 2.2]},
+    {"id": "w02", "complete": true, "direction": "down", "path_pct": [0, -1, -2.2]},
+    {"id": "w03", "complete": true, "direction": "attention", "path_pct": [0, -1, -2.2]},
+    {"id": "w04", "complete": true, "direction": "up", "path_pct": [0, 2.1, -3]},
+    {"id": "w05", "complete": true, "direction": "up", "path_pct": [0, 1, 2.2]},
+    {"id": "w06", "complete": true, "direction": "down", "path_pct": [0, -1, -2.2]},
+    {"id": "w07", "complete": true, "direction": "up", "path_pct": [0, 1, 2.2]},
+    {"id": "w08", "complete": true, "direction": "attention", "path_pct": [0, 1, 2.2]},
+    {"id": "w09", "complete": true, "direction": "up", "path_pct": [0, 1, 2.2]},
+    {"id": "w10", "complete": true, "direction": "down", "path_pct": [0, -1, -2.2]},
+    {"id": "w11", "complete": true, "direction": "up", "path_pct": [0, 1, 2.2]},
+    {"id": "w12", "complete": true, "direction": "up", "path_pct": [0, 1, 2.2]},
+    {"id": "w13", "complete": true, "direction": "up", "path_pct": [0, -2.1, 3]},
+    {"id": "w14", "complete": true, "direction": "up", "path_pct": [0, 1, 0.2]},
+    {"id": "w15", "complete": true, "direction": "down", "path_pct": [0, 2.1, -3]},
+    {"id": "w16", "complete": true, "direction": "up", "path_pct": [0, -2.1, 3]},
+    {"id": "w17", "complete": true, "direction": "up", "path_pct": [0, 1, 0.2]},
+    {"id": "w18", "complete": true, "direction": "down", "path_pct": [0, 2.1, -3]},
+    {"id": "w19", "complete": true, "direction": "up", "path_pct": [0, -2.1, 3]},
+    {"id": "w20", "complete": true, "direction": "attention", "path_pct": [0, 1, 0.2]},
+    {"id": "w21", "complete": false, "direction": "up", "path_pct": [0, 0.3]}
+  ]
+}
