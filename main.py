@@ -7,9 +7,12 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
 PARAMS = {
@@ -424,6 +427,17 @@ def render(data, date_label=None):
     return "\n".join(lines) + "\n"
 
 
+def write_entry():
+    source = ROOT / "FORMULA.md"
+    try:
+        content = source.read_bytes()
+    except OSError as exc:
+        raise OSError(f"cannot read FORMULA.md at {source}: {exc}") from exc
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    os.makedirs(output_dir, exist_ok=True)
+    (output_dir / "entry.txt").write_bytes(content)
+
+
 def self_check():
     checks = []
     try:
@@ -452,6 +466,14 @@ def self_check():
         malformed["sol_prices"] = []
         rejected = evaluate(malformed)
         checks.append(("empty price series fails closed without crashing", bool(rejected["health"]) and not rejected["alerts"]))
+        with tempfile.TemporaryDirectory() as output_dir:
+            env = dict(os.environ, MAKEFUN_OUTPUT_DIR=output_dir)
+            run = subprocess.run([sys.executable, str(ROOT / "main.py")],
+                                 cwd=output_dir, env=env, capture_output=True, check=False)
+            entry = Path(output_dir) / "entry.txt"
+            checks.append(("entry.txt is written and byte-identical to FORMULA.md",
+                           run.returncode == 0 and entry.is_file() and
+                           entry.read_bytes() == (ROOT / "FORMULA.md").read_bytes()))
     except (OSError, ValueError, TypeError, KeyError) as exc:
         checks.append(("self-check exception: " + str(exc), False))
     for name, passed in checks:
@@ -471,6 +493,11 @@ def main(argv=None):
     if args.list:
         print("\n".join(CHECKS))
         return 0
+    try:
+        write_entry()
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     print(render(load_sample(), args.date), end="")
     return 0
 

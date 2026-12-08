@@ -2,9 +2,11 @@
 
 import copy
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,9 +26,43 @@ class FormulaTests(unittest.TestCase):
     def candidate(self, strength=4, score=80):
         return {"family": "market", "mint": "test-mint", "strength": strength, "score": score}
 
-    def run_cli(self, *args):
+    def run_cli(self, *args, output_dir=None):
+        if output_dir is None:
+            with tempfile.TemporaryDirectory() as directory:
+                return self.run_cli(*args, output_dir=directory)
+        env = dict(os.environ, MAKEFUN_OUTPUT_DIR=str(output_dir))
         return subprocess.run([sys.executable, str(ROOT / "main.py"), *args],
-                              cwd=ROOT, capture_output=True, check=False)
+                              cwd=output_dir, env=env, capture_output=True, check=False)
+
+    def test_cli_writes_formula_bytes_to_empty_output_directory(self):
+        with tempfile.TemporaryDirectory() as output_dir:
+            self.assertEqual(list(Path(output_dir).iterdir()), [])
+            run = self.run_cli(output_dir=output_dir)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertEqual((Path(output_dir) / "entry.txt").read_bytes(),
+                             (ROOT / "FORMULA.md").read_bytes())
+
+    def test_entry_bytes_identical_across_two_empty_output_directories(self):
+        with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
+            for output_dir in (first, second):
+                self.assertEqual(list(Path(output_dir).iterdir()), [])
+                run = self.run_cli(output_dir=output_dir)
+                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertEqual((Path(first) / "entry.txt").read_bytes(),
+                             (Path(second) / "entry.txt").read_bytes())
+
+    def test_missing_formula_fails_without_creating_placeholder(self):
+        with tempfile.TemporaryDirectory() as directory:
+            script = Path(directory) / "main.py"
+            script.write_bytes((ROOT / "main.py").read_bytes())
+            output_dir = Path(directory) / "output"
+            env = dict(os.environ, MAKEFUN_OUTPUT_DIR=str(output_dir))
+            run = subprocess.run([sys.executable, str(script)], cwd=ROOT,
+                                 env=env, capture_output=True, check=False)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(b"cannot read FORMULA.md", run.stderr)
+            self.assertEqual(run.stdout, b"")
+            self.assertFalse((output_dir / "entry.txt").exists())
 
     def test_parameter_ledger_matches_document(self):
         self.assertTrue(formula.ledger_matches())
@@ -243,6 +279,7 @@ class FormulaTests(unittest.TestCase):
         checked = self.run_cli("--check")
         self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
         self.assertNotIn(b"FAIL", checked.stdout)
+        self.assertIn(b"PASS entry.txt is written and byte-identical to FORMULA.md", checked.stdout)
         listed = self.run_cli("--list")
         self.assertEqual(listed.returncode, 0)
         self.assertEqual(listed.stdout.decode().splitlines(), list(formula.CHECKS))
